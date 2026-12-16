@@ -15,7 +15,7 @@ button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 #app{height:100dvh}
 .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78em;font-weight:700;color:#fff;vertical-align:middle}
-.badge.hot{background:var(--hot)}.badge.ice{background:var(--ice)}
+.badge.take{background:#E8890C}.badge.dine{background:#1F8F5F}
 
 /* 처음 화면 */
 .home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
@@ -61,8 +61,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sheet .e{font-size:76px;line-height:1}.sheet h3{margin:0;font-size:26px}
 .seg{display:flex;gap:10px;width:100%}
 .seg button{flex:1;padding:18px;border-radius:16px;background:var(--bg);font-size:20px;font-weight:800;border:3px solid transparent}
-.seg button.on.hot{border-color:var(--hot);color:var(--hot);background:#FFF1EF}
-.seg button.on.ice{border-color:var(--ice);color:var(--ice);background:#EDF6FE}
+.seg button.on.take{border-color:#E8890C;color:#C06A00;background:#FFF5E6}
+.seg button.on.dine{border-color:#1F8F5F;color:#1F8F5F;background:#EAF7F1}
 .sheet .qty button{width:54px;height:54px}.sheet .qty b{font-size:26px;min-width:44px}
 .sheet .btns{display:flex;gap:10px;width:100%}
 .sheet .btns button{height:64px;border-radius:16px;font-size:20px;font-weight:800}
@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ah{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ah h1{margin:0;font-size:26px;flex:1}
 .ah button,.tools button{padding:10px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:15px;box-shadow:0 1px 0 var(--line)}
 .hint{color:var(--sub);font-size:14px;margin:0 0 16px;line-height:1.5}
-.mrow{display:grid;grid-template-columns:56px 1fr 120px 110px 44px;gap:8px;margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:56px 1fr 130px 44px;gap:8px;margin-bottom:8px}
 .mrow input,.mrow select{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0;font-size:16px}
 .mrow .em{text-align:center;font-size:22px}
 .mrow .del{border-radius:12px;background:#FDECEA;color:var(--hot);font-size:20px;font-weight:700}
@@ -110,8 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .kiosk{grid-template-columns:100px 1fr;grid-template-rows:1fr 44vh}
  .cart{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
  .cats .c{font-size:17px;padding:16px 4px}
- .mrow{grid-template-columns:48px 1fr 90px;}
- .mrow select,.mrow .del{grid-column:auto}
+ .mrow{grid-template-columns:48px 1fr 90px 40px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -145,16 +144,16 @@ const DEFAULT_MENU = [
   {id:'m1',name:'아메리카노',emoji:'☕',cat:'커피',temp:'both'},
   {id:'m2',name:'카페라떼',emoji:'🥛',cat:'커피',temp:'both'},
   {id:'m3',name:'바닐라라떼',emoji:'🍦',cat:'커피',temp:'both'},
-  {id:'m4',name:'카푸치노',emoji:'☁️',cat:'커피',temp:'hot'},
+  {id:'m4',name:'카푸치노',emoji:'☁️',cat:'커피',temp:'both'},
   {id:'m5',name:'초코라떼',emoji:'🍫',cat:'논커피',temp:'both'},
-  {id:'m6',name:'딸기우유',emoji:'🍓',cat:'논커피',temp:'ice'},
+  {id:'m6',name:'딸기우유',emoji:'🍓',cat:'논커피',temp:'both'},
   {id:'m7',name:'녹차라떼',emoji:'🍵',cat:'논커피',temp:'both'},
-  {id:'m8',name:'캐모마일',emoji:'🌼',cat:'티',temp:'hot'},
+  {id:'m8',name:'캐모마일',emoji:'🌼',cat:'티',temp:'both'},
   {id:'m9',name:'유자차',emoji:'🍊',cat:'티',temp:'both'},
-  {id:'m10',name:'복숭아 아이스티',emoji:'🍑',cat:'티',temp:'ice'},
-  {id:'m11',name:'레몬에이드',emoji:'🍋',cat:'에이드',temp:'ice'},
-  {id:'m12',name:'자몽에이드',emoji:'🍹',cat:'에이드',temp:'ice'},
-  {id:'m13',name:'청포도에이드',emoji:'🍇',cat:'에이드',temp:'ice'}
+  {id:'m10',name:'복숭아 아이스티',emoji:'🍑',cat:'티',temp:'both'},
+  {id:'m11',name:'레몬에이드',emoji:'🍋',cat:'에이드',temp:'both'},
+  {id:'m12',name:'자몽에이드',emoji:'🍹',cat:'에이드',temp:'both'},
+  {id:'m13',name:'청포도에이드',emoji:'🍇',cat:'에이드',temp:'both'}
 ];
 
 /* ============ 데이터 저장소 ============ */
@@ -266,7 +265,7 @@ const SB = {
 let DB = Local, menu = clone(DEFAULT_MENU), orders = {}, view = 'home', draft = null, seen = null;
 const state = {cat:null, cart:[], sheet:null, done:null, sound:false};
 const normMenu = v => { const a = Array.isArray(v) ? v : (v ? Object.values(v) : []); return a.length ? a : clone(DEFAULT_MENU); };
-const tempBadge = t => t === 'HOT' ? '<span class="badge hot">HOT</span>' : t === 'ICE' ? '<span class="badge ice">ICE</span>' : '';
+const modeBadge = t => t === '포장' ? '<span class="badge take">포장</span>' : t === '먹고가기' ? '<span class="badge dine">먹고가기</span>' : '';
 const pad = n => String(n).padStart(3, '0');
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -307,7 +306,7 @@ function renderOrder(){
       <h2>주문 내역 <button data-a="clear">전체 삭제</button></h2>
       <ul class="list">
         ${state.cart.length ? state.cart.map((c, i) => `
-          <li><div class="t">${esc(c.emoji)} ${esc(c.name)} ${tempBadge(c.temp)}</div>
+          <li><div class="t">${esc(c.emoji)} ${esc(c.name)} ${modeBadge(c.temp)}</div>
             <div class="qty"><button data-a="cq" data-i="${i}" data-d="-1" aria-label="줄이기">−</button><b>${c.qty}</b><button data-a="cq" data-i="${i}" data-d="1" aria-label="늘리기">+</button></div></li>`).join('')
         : '<li class="empty" style="display:block;border:0">원하는 음료를<br>눌러서 담아 주세요</li>'}
       </ul>
@@ -320,9 +319,9 @@ function renderOrder(){
   ${sh ? `
   <div class="ov"><div class="sheet">
     <span class="e">${esc(sh.item.emoji || '🥤')}</span><h3>${esc(sh.item.name)}</h3>
-    ${sh.item.temp === 'both' ? `<div class="seg">
-      <button class="hot ${sh.temp === 'HOT' ? 'on' : ''}" data-a="temp" data-t="HOT">HOT</button>
-      <button class="ice ${sh.temp === 'ICE' ? 'on' : ''}" data-a="temp" data-t="ICE">ICE</button></div>` : `<div>${tempBadge(sh.temp)}</div>`}
+    <div class="seg">
+      <button class="dine ${sh.temp === '먹고가기' ? 'on' : ''}" data-a="temp" data-t="먹고가기">🍽 먹고가기</button>
+      <button class="take ${sh.temp === '포장' ? 'on' : ''}" data-a="temp" data-t="포장">🛍 포장</button></div>
     <div class="qty"><button data-a="sq" data-d="-1" aria-label="줄이기">−</button><b>${sh.qty}</b><button data-a="sq" data-d="1" aria-label="늘리기">+</button></div>
     <div class="btns"><button class="b-no" data-a="sheetClose">취소</button><button class="b-ok" data-a="add">담기</button></div>
   </div></div>` : ''}
@@ -354,7 +353,7 @@ function renderMaker(){
       ${list.length ? list.map(([id, o]) => `
         <div class="tk ${fresh.has(id) ? 'new' : ''}">
           <div class="top"><span class="no">${pad(o.no)}</span><span class="ago">${ago(o.ts)}</span></div>
-          <ul>${(o.items || []).map(i => `<li><span>${esc(i.emoji)}</span><span>${esc(i.name)}</span>${tempBadge(i.temp)}<span class="x">×${i.qty}</span></li>`).join('')}</ul>
+          <ul>${(o.items || []).map(i => `<li><span>${esc(i.emoji)}</span><span>${esc(i.name)}</span>${modeBadge(i.temp)}<span class="x">×${i.qty}</span></li>`).join('')}</ul>
           <button class="fin" data-a="fin" data-id="${esc(id)}">제작 완료</button>
         </div>`).join('') : '<div class="mempty">대기 중인 주문이 없어요</div>'}
     </div>
@@ -388,11 +387,6 @@ function renderAdmin(){
         <input class="em" value="${esc(m.emoji)}" maxlength="4" aria-label="이모지">
         <input class="nm" value="${esc(m.name)}" placeholder="음료 이름" aria-label="음료 이름">
         <input class="ct" value="${esc(m.cat)}" list="cl" placeholder="분류" aria-label="분류">
-        <select class="tp" aria-label="온도">
-          <option value="both" ${m.temp === 'both' ? 'selected' : ''}>HOT/ICE</option>
-          <option value="hot" ${m.temp === 'hot' ? 'selected' : ''}>HOT만</option>
-          <option value="ice" ${m.temp === 'ice' ? 'selected' : ''}>ICE만</option>
-        </select>
         <button class="del" data-a="mDel" data-id="${esc(m.id)}" aria-label="삭제">✕</button>
       </div>`).join('')}
     </div>
@@ -409,7 +403,7 @@ function renderAdmin(){
 function readDraft(){
   draft = [...document.querySelectorAll('.mrow')].map(r => ({
     id: r.dataset.id, emoji: r.querySelector('.em').value.trim(), name: r.querySelector('.nm').value.trim(),
-    cat: r.querySelector('.ct').value.trim() || '기타', temp: r.querySelector('.tp').value
+    cat: r.querySelector('.ct').value.trim() || '기타', temp: 'both'
   }));
 }
 
@@ -419,7 +413,7 @@ const act = {
   cat(d){ state.cat = d.c; renderOrder(); },
   pick(d){
     const item = menu.find(m => m.id === d.id); if(!item) return;
-    state.sheet = {item, temp: item.temp === 'hot' ? 'HOT' : 'ICE', qty: 1}; renderOrder();
+    state.sheet = {item, temp: '먹고가기', qty: 1}; renderOrder();
   },
   temp(d){ state.sheet.temp = d.t; renderOrder(); },
   sq(d){ state.sheet.qty = Math.min(20, Math.max(1, state.sheet.qty + +d.d)); renderOrder(); },
