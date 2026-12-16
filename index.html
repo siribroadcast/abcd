@@ -224,7 +224,10 @@ const SB = {
       s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
       s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
-    this.c = supabase.createClient(supabaseConfig.url, supabaseConfig.key);
+    /* 로그인 기능은 안 쓰므로 세션 저장·탭 간 동기화(BroadcastChannel)를 꺼서 오류 가능성을 줄여요 */
+    this.c = supabase.createClient(supabaseConfig.url, supabaseConfig.key, {
+      auth: {persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}
+    });
   },
   on(t, cb){
     const load = async () => {
