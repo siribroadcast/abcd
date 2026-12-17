@@ -429,7 +429,7 @@ function renderMaker(){
       ${list.length ? list.map(([id, o]) => `
         <div class="tk ${fresh.has(id) ? 'new' : ''}">
           <div class="top"><span class="tno">${pad(o.no)}</span><span class="ago">${ago(o.ts)}</span></div>
-          <ul>${(o.items || []).map(i => `<li class="${i.mm === '있음' ? 'yes' : i.mm === '없음' ? 'no' : ''}"><span>${ico(i.name, i.emoji)}</span><span>${esc(i.name)}</span>${mmBadge(i.mm)}${i.milk ? '<span class="badge milk">🥛 우유</span>' : ''}<span class="x">×${i.qty}</span></li>`).join('')}</ul>
+          <ul>${(o.items || []).flatMap(i => Array.from({length: Math.max(1, i.qty || 1)}, () => i)).map(i => `<li class="${i.mm === '있음' ? 'yes' : i.mm === '없음' ? 'no' : ''}"><span>${ico(i.name, i.emoji)}</span><span>${esc(i.name)}</span>${mmBadge(i.mm)}${i.milk ? '<span class="badge milk">🥛 우유</span>' : ''}</li>`).join('')}</ul>
           <button class="fin" data-a="fin" data-id="${esc(id)}">제작 완료</button>
         </div>`).join('') : '<div class="mempty">대기 중인 주문이 없어요</div>'}
     </div>
