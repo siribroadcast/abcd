@@ -120,12 +120,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .phx{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--hot);color:#fff;font-size:12px;font-weight:700}
 /* 손님용 메뉴판 */
 .kiosk.nb{grid-template-columns:170px 1fr}
+.nb .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding:24px}
+.nb .card{min-height:clamp(270px,32vh,400px);border-radius:28px;gap:14px}
+.nb .card .e{font-size:clamp(100px,9vw,150px)}
+.nb .card .n{font-size:clamp(28px,2.5vw,42px)}
+.nb .card .tag{font-size:clamp(14px,1.3vw,19px);padding:4px 12px}
+.nb .card.hasp{padding:14px 14px 22px}
+.nb .card .pic{border-radius:20px}
 .card.bd:active{transform:none;background:var(--card)}
 .bctl{display:flex;flex-direction:column;gap:4px;opacity:.25;transition:opacity .2s}
 .bctl:hover,.bctl:focus-within{opacity:1}
 .bctl button{padding:8px;font-size:13px;color:var(--sub)}
 .notice{grid-column:1/-1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(15px,1.5vw,20px);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media (max-width:900px){.kiosk.nb{grid-template-columns:100px 1fr;grid-template-rows:1fr}}
+@media (max-width:900px){.kiosk.nb{grid-template-columns:100px 1fr;grid-template-rows:1fr}.nb .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:14px}.nb .card{min-height:210px}.nb .card .e{font-size:76px}.nb .card .n{font-size:22px}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.show{opacity:1}
 
