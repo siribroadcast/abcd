@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -102,13 +102,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ah{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ah h1{margin:0;font-size:26px;flex:1}
 .ah button,.tools button{padding:10px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:15px;box-shadow:0 1px 0 var(--line)}
 .hint{color:var(--sub);font-size:14px;margin:0 0 16px;line-height:1.5}
-.mrow{display:grid;grid-template-columns:56px 56px 1fr 130px 44px;gap:8px;margin-bottom:10px;align-items:center}
+.mrow{display:grid;grid-template-columns:56px 56px 1fr 130px 118px 44px;gap:8px;margin-bottom:10px;align-items:center}
 .mrow input,.mrow select{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0;font-size:16px}
 .mrow .em{text-align:center;font-size:22px}
 .mrow .del{border-radius:12px;background:#FDECEA;color:var(--hot);font-size:20px;font-weight:700}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .tools .save{background:var(--pri);color:#fff;flex:1;min-width:140px}
 .tools .warn{color:var(--hot)}
+.mmt{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;padding:0 2px;cursor:pointer}
+.mrow .mmt input{width:22px;height:22px;padding:0;border:0;accent-color:var(--pri)}
 .ph{position:relative;width:56px;height:56px}
 .phb{width:56px;height:56px;border-radius:12px;background:var(--card);border:1px dashed #B5BEC9;font-size:22px;overflow:hidden;padding:0}
 .phb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -121,7 +123,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .cart{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
  .cats .c{font-size:17px;padding:16px 4px}
  .mrow{grid-template-columns:52px 52px 1fr 40px}
- .mrow .ct{grid-column:1/4;grid-row:2}
+ .mrow .ct{grid-column:1/5;grid-row:2}
+ .mrow .mmt{grid-column:1/5;grid-row:3}
  .mrow .del{grid-column:4;grid-row:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -342,11 +345,11 @@ function renderOrder(){
   ${sh ? `
   <div class="ov"><div class="sheet">
     ${isImg(sh.item.emoji) ? `<img class="pic" src="${esc(sh.item.emoji)}" alt="">` : `<span class="e">${esc(sh.item.emoji || '🥤')}</span>`}<h3>${esc(sh.item.name)}</h3>
-    <div class="seg">
+    ${sh.item.temp !== 'nomm' ? `<div class="seg">
       <button class="yes ${sh.mm === '있음' ? 'on' : ''}" data-a="mm" data-t="있음">마시멜로 있음</button>
-      <button class="no ${sh.mm === '없음' ? 'on' : ''}" data-a="mm" data-t="없음">마시멜로 없음</button></div>
+      <button class="no ${sh.mm === '없음' ? 'on' : ''}" data-a="mm" data-t="없음">마시멜로 없음</button></div>` : ''}
     <div class="qty"><button data-a="sq" data-d="-1" aria-label="줄이기">−</button><b>${sh.qty}</b><button data-a="sq" data-d="1" aria-label="늘리기">+</button></div>
-    <div class="btns"><button class="b-no" data-a="sheetClose">취소</button><button class="b-ok" data-a="add" ${sh.mm ? '' : 'disabled'}>${sh.mm ? '담기' : '마시멜로 선택'}</button></div>
+    <div class="btns"><button class="b-no" data-a="sheetClose">취소</button><button class="b-ok" data-a="add" ${sh.mm !== null ? '' : 'disabled'}>${sh.mm !== null ? '담기' : '마시멜로 선택'}</button></div>
   </div></div>` : ''}
   ${dn ? `
   <div class="ov" data-a="doneClose"><div class="sheet done">
@@ -410,7 +413,7 @@ function renderAdmin(){
   $('#app').innerHTML = `
   <div class="admin">
     <div class="ah"><h1>메뉴 편집</h1><button data-a="go" data-p="home">처음으로</button></div>
-    <p class="hint">📷를 누르면 사진을 넣을 수 있어요(사진이 없으면 옆 칸의 이모지가 보여요). 바꾼 뒤 <b>저장</b>을 눌러야 주문 화면에 반영돼요. 분류 이름이 같은 메뉴끼리 한 탭에 묶여요.</p>
+    <p class="hint">📷를 누르면 사진을 넣을 수 있어요(사진이 없으면 옆 칸의 이모지가 보여요). <b>마시멜로 선택</b>에 체크한 메뉴만 주문 화면에서 마시멜로 있음/없음을 물어봐요. 바꾼 뒤 <b>저장</b>을 눌러야 주문 화면에 반영돼요. 분류 이름이 같은 메뉴끼리 한 탭에 묶여요.</p>
     <input type="file" id="pf" accept="image/*" hidden>
     <datalist id="cl">${cs.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
     <div id="rows">
@@ -420,6 +423,7 @@ function renderAdmin(){
         <input class="em" value="${isImg(m.emoji) ? '' : esc(m.emoji)}" maxlength="4" placeholder="😀" aria-label="이모지(사진이 없을 때 표시)">
         <input class="nm" value="${esc(m.name)}" placeholder="음료 이름" aria-label="음료 이름">
         <input class="ct" value="${esc(m.cat)}" list="cl" placeholder="분류" aria-label="분류">
+        <label class="mmt"><input type="checkbox" class="mmq" ${m.temp !== 'nomm' ? 'checked' : ''}> 마시멜로 선택</label>
         <button class="del" data-a="mDel" data-id="${esc(m.id)}" aria-label="삭제">✕</button>
       </div>`).join('')}
     </div>
@@ -437,7 +441,7 @@ function renderAdmin(){
 function readDraft(){
   draft = [...document.querySelectorAll('.mrow')].map(r => ({
     id: r.dataset.id, emoji: photoMap[r.dataset.id] || r.querySelector('.em').value.trim(), name: r.querySelector('.nm').value.trim(),
-    cat: r.querySelector('.ct').value.trim() || '기타', temp: 'both'
+    cat: r.querySelector('.ct').value.trim() || '기타', temp: r.querySelector('.mmq').checked ? 'both' : 'nomm'
   }));
 }
 
@@ -477,13 +481,13 @@ const act = {
   cat(d){ state.cat = d.c; renderOrder(); },
   pick(d){
     const item = menu.find(m => m.id === d.id); if(!item) return;
-    state.sheet = {item, mm: null, qty: 1}; renderOrder();
+    state.sheet = {item, mm: item.temp === 'nomm' ? '' : null, qty: 1}; renderOrder();
   },
   mm(d){ state.sheet.mm = d.t; renderOrder(); },
   sq(d){ state.sheet.qty = Math.min(20, Math.max(1, state.sheet.qty + +d.d)); renderOrder(); },
   sheetClose(){ state.sheet = null; renderOrder(); },
   add(){
-    const s = state.sheet; if(!s.mm) return;
+    const s = state.sheet; if(s.mm === null) return;
     const key = s.item.id + s.mm;
     const ex = state.cart.find(c => c.key === key);
     if(ex) ex.qty += s.qty;
