@@ -15,7 +15,7 @@ button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 #app{height:100dvh}
 .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78em;font-weight:700;color:#fff;vertical-align:middle}
-.badge.take{background:#E8890C}.badge.dine{background:#1F8F5F}
+.badge.yes{background:#1F5EFF}.badge.no{background:#E5483A}
 
 /* 처음 화면 */
 .home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
@@ -37,6 +37,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .grid{padding:20px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;align-content:start}
 .card{background:var(--card);border-radius:22px;padding:22px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:190px;justify-content:center;box-shadow:0 1px 0 var(--line)}
 .card .e{font-size:64px;line-height:1}
+.card.hasp{padding:10px 10px 16px;justify-content:flex-start}
+.card .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.mini{width:1.5em;height:1.5em;object-fit:cover;border-radius:6px;vertical-align:middle}
 .card .n{font-size:21px;font-weight:700;text-align:center;letter-spacing:-.01em}
 .card:active{transform:scale(.96);background:#F7F9FF}
 .cart{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
@@ -59,14 +62,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sheet{background:var(--card);border-radius:28px;padding:30px;width:min(440px,100%);display:flex;flex-direction:column;gap:22px;align-items:center;animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
 .sheet .e{font-size:76px;line-height:1}.sheet h3{margin:0;font-size:26px}
+.sheet .pic{width:160px;height:160px;object-fit:cover;border-radius:22px}
 .seg{display:flex;gap:10px;width:100%}
 .seg button{flex:1;padding:18px;border-radius:16px;background:var(--bg);font-size:20px;font-weight:800;border:3px solid transparent}
-.seg button.on.take{border-color:#E8890C;color:#C06A00;background:#FFF5E6}
-.seg button.on.dine{border-color:#1F8F5F;color:#1F8F5F;background:#EAF7F1}
+.seg button.on.no{border-color:#E5483A;color:#E5483A;background:#FFF1EF}
+.seg button.on.yes{border-color:#1F5EFF;color:#1F5EFF;background:#EDF2FF}
 .sheet .qty button{width:54px;height:54px}.sheet .qty b{font-size:26px;min-width:44px}
 .sheet .btns{display:flex;gap:10px;width:100%}
 .sheet .btns button{height:64px;border-radius:16px;font-size:20px;font-weight:800}
-.b-no{flex:1;background:var(--bg)}.b-ok{flex:2;background:var(--pri);color:#fff}
+.b-no{flex:1;background:var(--bg)}.b-ok{flex:2;background:var(--pri);color:#fff}.b-ok:disabled{background:#C5CCD6}
 .done{text-align:center;gap:12px}
 .done .chk{font-size:20px;font-weight:700;color:var(--ok)}
 .done .no{font-size:110px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0}
@@ -78,7 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mh h1{margin:0;font-size:26px;flex:1}.mh h1 em{font-style:normal;color:#FFC247}
 .mh button{padding:10px 14px;border-radius:12px;background:#222C38;font-size:15px;font-weight:600}
 .mh button.on{background:#FFC247;color:#11161D}
-.tickets{flex:1;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-content:start}
+.tickets{flex:1;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-content:start}
 .tk{background:#1B232D;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;border:2px solid transparent}
 .tk.new{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{border-color:#FFC247;background:#2E2A1A}100%{border-color:transparent}}
@@ -86,7 +90,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tk .no{font-size:60px;font-weight:900;color:#FFC247;line-height:1;letter-spacing:-.02em}
 .tk .ago{color:#8C99A8;font-size:15px}
 .tk ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
-.tk li{display:flex;gap:8px;align-items:center;font-size:20px;font-weight:600;line-height:1.3}
+.tk li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:20px;font-weight:600;line-height:1.3;padding:8px 10px;border-left:6px solid #3A4654;border-radius:8px;background:#202A35}
+.tk li.yes{border-left-color:#3B82F6;background:#14284F}
+.tk li.no{border-left-color:#F0533F;background:#4D1B16}
 .tk li .x{margin-left:auto;font-size:24px;font-weight:800;color:#FFC247}
 .tk .fin{height:54px;border-radius:14px;background:var(--ok);font-size:19px;font-weight:800;color:#fff}
 .mempty{grid-column:1/-1;text-align:center;color:#6F7C8B;padding:90px 0;font-size:20px}
@@ -96,13 +102,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ah{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ah h1{margin:0;font-size:26px;flex:1}
 .ah button,.tools button{padding:10px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:15px;box-shadow:0 1px 0 var(--line)}
 .hint{color:var(--sub);font-size:14px;margin:0 0 16px;line-height:1.5}
-.mrow{display:grid;grid-template-columns:56px 1fr 130px 44px;gap:8px;margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:56px 56px 1fr 130px 44px;gap:8px;margin-bottom:10px;align-items:center}
 .mrow input,.mrow select{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0;font-size:16px}
 .mrow .em{text-align:center;font-size:22px}
 .mrow .del{border-radius:12px;background:#FDECEA;color:var(--hot);font-size:20px;font-weight:700}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .tools .save{background:var(--pri);color:#fff;flex:1;min-width:140px}
 .tools .warn{color:var(--hot)}
+.ph{position:relative;width:56px;height:56px}
+.phb{width:56px;height:56px;border-radius:12px;background:var(--card);border:1px dashed #B5BEC9;font-size:22px;overflow:hidden;padding:0}
+.phb img{width:100%;height:100%;object-fit:cover;display:block}
+.phx{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--hot);color:#fff;font-size:12px;font-weight:700}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.show{opacity:1}
 
@@ -110,7 +120,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .kiosk{grid-template-columns:100px 1fr;grid-template-rows:1fr 44vh}
  .cart{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
  .cats .c{font-size:17px;padding:16px 4px}
- .mrow{grid-template-columns:48px 1fr 90px 40px}
+ .mrow{grid-template-columns:52px 52px 1fr 40px}
+ .mrow .ct{grid-column:1/4;grid-row:2}
+ .mrow .del{grid-column:4;grid-row:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -269,7 +281,14 @@ const SB = {
 let DB = Local, menu = clone(DEFAULT_MENU), orders = {}, view = 'home', draft = null, seen = null;
 const state = {cat:null, cart:[], sheet:null, done:null, sound:false};
 const normMenu = v => { const a = Array.isArray(v) ? v : (v ? Object.values(v) : []); return a.length ? a : clone(DEFAULT_MENU); };
-const modeBadge = t => t === '포장' ? '<span class="badge take">포장</span>' : t === '먹고가기' ? '<span class="badge dine">먹고가기</span>' : '';
+const mmBadge = v => v === '있음' ? '<span class="badge yes">마시멜로 있음</span>' : v === '없음' ? '<span class="badge no">마시멜로 없음</span>' : '';
+const isImg = v => typeof v === 'string' && v.startsWith('data:image');
+/* 아이콘: 이모지면 그대로, 사진이면 메뉴에서 찾아 작은 사진으로 */
+const ico = (name, emoji) => {
+  if(emoji && !isImg(emoji)) return esc(emoji);
+  const m = menu.find(x => x.name === name);
+  return m && isImg(m.emoji) ? `<img class="mini" src="${esc(m.emoji)}" alt="">` : '🥤';
+};
 const pad = n => String(n).padStart(3, '0');
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -281,7 +300,7 @@ function renderHome(){
     <div class="row">
       <button class="big" data-a="go" data-p="order"><span>🧾</span>주문 화면<small>손님이 쓰는 화면</small></button>
       <button class="big" data-a="go" data-p="maker"><span>🧋</span>제작 화면<small>음료 만드는 곳</small></button>
-      <button class="big" data-a="go" data-p="admin"><span>✏️</span>메뉴 편집<small>이름·종류 바꾸기</small></button>
+      <button class="big" data-a="go" data-p="admin"><span>✏️</span>메뉴 편집<small>이름·사진 바꾸기</small></button>
     </div>
     <p class="mode">${USE_SB || USE_FB
       ? `<b>${USE_SB ? 'Supabase' : 'Firebase'} 연결됨</b> — 다른 기기에서도 주문이 바로 전달돼요.`
@@ -304,13 +323,13 @@ function renderOrder(){
       <button class="home-btn" data-a="go" data-p="home">⌂ 처음으로</button>
     </nav>
     <main class="grid">
-      ${items.map(m => `<button class="card" data-a="pick" data-id="${esc(m.id)}"><span class="e">${esc(m.emoji || '🥤')}</span><span class="n">${esc(m.name)}</span></button>`).join('')}
+      ${items.map(m => `<button class="card ${isImg(m.emoji) ? 'hasp' : ''}" data-a="pick" data-id="${esc(m.id)}">${isImg(m.emoji) ? `<img class="pic" src="${esc(m.emoji)}" alt="">` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span></button>`).join('')}
     </main>
     <aside class="cart">
       <h2>주문 내역 <button data-a="clear">전체 삭제</button></h2>
       <ul class="list">
         ${state.cart.length ? state.cart.map((c, i) => `
-          <li><div class="t">${esc(c.emoji)} ${esc(c.name)} ${modeBadge(c.temp)}</div>
+          <li><div class="t">${ico(c.name, c.emoji)} ${esc(c.name)} ${mmBadge(c.mm)}</div>
             <div class="qty"><button data-a="cq" data-i="${i}" data-d="-1" aria-label="줄이기">−</button><b>${c.qty}</b><button data-a="cq" data-i="${i}" data-d="1" aria-label="늘리기">+</button></div></li>`).join('')
         : '<li class="empty" style="display:block;border:0">원하는 음료를<br>눌러서 담아 주세요</li>'}
       </ul>
@@ -322,12 +341,12 @@ function renderOrder(){
   </div>
   ${sh ? `
   <div class="ov"><div class="sheet">
-    <span class="e">${esc(sh.item.emoji || '🥤')}</span><h3>${esc(sh.item.name)}</h3>
+    ${isImg(sh.item.emoji) ? `<img class="pic" src="${esc(sh.item.emoji)}" alt="">` : `<span class="e">${esc(sh.item.emoji || '🥤')}</span>`}<h3>${esc(sh.item.name)}</h3>
     <div class="seg">
-      <button class="dine ${sh.temp === '먹고가기' ? 'on' : ''}" data-a="temp" data-t="먹고가기">🍽 먹고가기</button>
-      <button class="take ${sh.temp === '포장' ? 'on' : ''}" data-a="temp" data-t="포장">🛍 포장</button></div>
+      <button class="yes ${sh.mm === '있음' ? 'on' : ''}" data-a="mm" data-t="있음">마시멜로 있음</button>
+      <button class="no ${sh.mm === '없음' ? 'on' : ''}" data-a="mm" data-t="없음">마시멜로 없음</button></div>
     <div class="qty"><button data-a="sq" data-d="-1" aria-label="줄이기">−</button><b>${sh.qty}</b><button data-a="sq" data-d="1" aria-label="늘리기">+</button></div>
-    <div class="btns"><button class="b-no" data-a="sheetClose">취소</button><button class="b-ok" data-a="add">담기</button></div>
+    <div class="btns"><button class="b-no" data-a="sheetClose">취소</button><button class="b-ok" data-a="add" ${sh.mm ? '' : 'disabled'}>${sh.mm ? '담기' : '마시멜로 선택'}</button></div>
   </div></div>` : ''}
   ${dn ? `
   <div class="ov" data-a="doneClose"><div class="sheet done">
@@ -344,12 +363,12 @@ function renderMaker(){
   const fresh = new Set();
   if(seen){ list.forEach(([id]) => { if(!seen.has(id)) fresh.add(id); }); }
   seen = new Set(list.map(x => x[0]));
-  if(fresh.size && state.sound) beep();
+  if(fresh.size && state.sound) siren();
   $('#app').innerHTML = `
   <div class="maker">
     <div class="mh">
       <h1>제작 대기 <em>${list.length}</em>건</h1>
-      <button class="${state.sound ? 'on' : ''}" data-a="sound">🔔 알림음 ${state.sound ? '켜짐' : '꺼짐'}</button>
+      <button class="${state.sound ? 'on' : ''}" data-a="sound">🚨 사이렌 ${state.sound ? '켜짐' : '꺼짐'}</button>
       <button data-a="full">전체화면</button>
       <button data-a="ordClear">번호 초기화</button>
       <button data-a="go" data-p="home">처음으로</button>
@@ -358,38 +377,47 @@ function renderMaker(){
       ${list.length ? list.map(([id, o]) => `
         <div class="tk ${fresh.has(id) ? 'new' : ''}">
           <div class="top"><span class="no">${pad(o.no)}</span><span class="ago">${ago(o.ts)}</span></div>
-          <ul>${(o.items || []).map(i => `<li><span>${esc(i.emoji)}</span><span>${esc(i.name)}</span>${modeBadge(i.temp)}<span class="x">×${i.qty}</span></li>`).join('')}</ul>
+          <ul>${(o.items || []).map(i => `<li class="${i.mm === '있음' ? 'yes' : i.mm === '없음' ? 'no' : ''}"><span>${ico(i.name, i.emoji)}</span><span>${esc(i.name)}</span>${mmBadge(i.mm)}<span class="x">×${i.qty}</span></li>`).join('')}</ul>
           <button class="fin" data-a="fin" data-id="${esc(id)}">제작 완료</button>
         </div>`).join('') : '<div class="mempty">대기 중인 주문이 없어요</div>'}
     </div>
   </div>`;
 }
 let ac;
-function beep(){
+function siren(){
   try{
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    [880, 1175].forEach((f, i) => {
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .18;
-      o.frequency.value = f; o.connect(g); g.connect(ac.destination);
-      g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
-      o.start(t); o.stop(t + .3);
-    });
+    if(ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime, D = 3;
+    o.type = 'sawtooth'; o.connect(g); g.connect(ac.destination);
+    o.frequency.setValueAtTime(600, t);
+    for(let i = 0; i < 4; i++){
+      o.frequency.linearRampToValueAtTime(1150, t + i * .75 + .375);
+      o.frequency.linearRampToValueAtTime(600, t + i * .75 + .75);
+    }
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.22, t + .05);
+    g.gain.setValueAtTime(.22, t + D - .1);
+    g.gain.exponentialRampToValueAtTime(.0001, t + D);
+    o.start(t); o.stop(t + D + .05);
   }catch{}
 }
 setInterval(() => { if(view === 'maker') renderMaker(); }, 30000);
 
 /* ============ 화면: 메뉴 편집 ============ */
 function renderAdmin(){
-  const cs = cats();
+  const cs = cats(), sc = document.querySelector('.admin')?.scrollTop || 0;
   $('#app').innerHTML = `
   <div class="admin">
     <div class="ah"><h1>메뉴 편집</h1><button data-a="go" data-p="home">처음으로</button></div>
-    <p class="hint">이름·이모지·분류를 바꾼 뒤 <b>저장</b>을 눌러야 주문 화면에 반영돼요. 분류 이름이 같은 메뉴끼리 한 탭에 묶여요.</p>
+    <p class="hint">📷를 누르면 사진을 넣을 수 있어요(사진이 없으면 옆 칸의 이모지가 보여요). 바꾼 뒤 <b>저장</b>을 눌러야 주문 화면에 반영돼요. 분류 이름이 같은 메뉴끼리 한 탭에 묶여요.</p>
+    <input type="file" id="pf" accept="image/*" hidden>
     <datalist id="cl">${cs.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
     <div id="rows">
     ${draft.map(m => `
       <div class="mrow" data-id="${esc(m.id)}">
-        <input class="em" value="${esc(m.emoji)}" maxlength="4" aria-label="이모지">
+        <span class="ph"><button class="phb" data-a="phPick" data-id="${esc(m.id)}" aria-label="사진 넣기">${isImg(m.emoji) ? `<img src="${esc(m.emoji)}" alt="">` : '📷'}</button>${isImg(m.emoji) ? `<button class="phx" data-a="phDel" data-id="${esc(m.id)}" aria-label="사진 삭제">✕</button>` : ''}</span>
+        <input class="em" value="${isImg(m.emoji) ? '' : esc(m.emoji)}" maxlength="4" placeholder="😀" aria-label="이모지(사진이 없을 때 표시)">
         <input class="nm" value="${esc(m.name)}" placeholder="음료 이름" aria-label="음료 이름">
         <input class="ct" value="${esc(m.cat)}" list="cl" placeholder="분류" aria-label="분류">
         <button class="del" data-a="mDel" data-id="${esc(m.id)}" aria-label="삭제">✕</button>
@@ -404,13 +432,44 @@ function renderAdmin(){
       <button class="warn" data-a="ordClear">주문 기록 초기화</button>
     </div>
   </div>`;
+  const a = document.querySelector('.admin'); if(a) a.scrollTop = sc;
 }
 function readDraft(){
   draft = [...document.querySelectorAll('.mrow')].map(r => ({
-    id: r.dataset.id, emoji: r.querySelector('.em').value.trim(), name: r.querySelector('.nm').value.trim(),
+    id: r.dataset.id, emoji: photoMap[r.dataset.id] || r.querySelector('.em').value.trim(), name: r.querySelector('.nm').value.trim(),
     cat: r.querySelector('.ct').value.trim() || '기타', temp: 'both'
   }));
 }
+
+/* ============ 사진 ============ */
+/* 사진은 작게 줄여서(가로세로 최대 360px) 메뉴의 emoji 칸에 data:image 주소로 저장해요 (SQL 변경 불필요) */
+let photoMap = {}, photoTarget = null;
+const syncPhotos = () => { photoMap = {}; (draft || []).forEach(m => { if(isImg(m.emoji)) photoMap[m.id] = m.emoji; }); };
+function readPhoto(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .75));
+      };
+      im.onerror = rej; im.src = fr.result;
+    };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+document.addEventListener('change', async e => {
+  if(e.target.id !== 'pf' || !e.target.files[0]) return;
+  try{
+    const url = await readPhoto(e.target.files[0]);
+    readDraft(); photoMap[photoTarget] = url;
+    const m = draft.find(x => x.id === photoTarget); if(m) m.emoji = url;
+    renderAdmin();
+  }catch(err){ console.error(err); toast('사진을 불러오지 못했어요.'); }
+});
 
 /* ============ 동작 ============ */
 const act = {
@@ -418,16 +477,17 @@ const act = {
   cat(d){ state.cat = d.c; renderOrder(); },
   pick(d){
     const item = menu.find(m => m.id === d.id); if(!item) return;
-    state.sheet = {item, temp: '먹고가기', qty: 1}; renderOrder();
+    state.sheet = {item, mm: null, qty: 1}; renderOrder();
   },
-  temp(d){ state.sheet.temp = d.t; renderOrder(); },
+  mm(d){ state.sheet.mm = d.t; renderOrder(); },
   sq(d){ state.sheet.qty = Math.min(20, Math.max(1, state.sheet.qty + +d.d)); renderOrder(); },
   sheetClose(){ state.sheet = null; renderOrder(); },
   add(){
-    const s = state.sheet, key = s.item.id + s.temp;
+    const s = state.sheet; if(!s.mm) return;
+    const key = s.item.id + s.mm;
     const ex = state.cart.find(c => c.key === key);
     if(ex) ex.qty += s.qty;
-    else state.cart.push({key, name:s.item.name, emoji:s.item.emoji || '🥤', temp:s.temp, qty:s.qty});
+    else state.cart.push({key, name:s.item.name, emoji:isImg(s.item.emoji) ? '' : (s.item.emoji || '🥤'), mm:s.mm, qty:s.qty});
     state.sheet = null; renderOrder();
   },
   cq(d){
@@ -438,7 +498,7 @@ const act = {
   clear(){ state.cart = []; renderOrder(); },
   async order(){
     if(!state.cart.length) return;
-    const items = state.cart.map(({name, emoji, temp, qty}) => ({name, emoji, temp, qty}));
+    const items = state.cart.map(({name, emoji, mm, qty}) => ({name, emoji, mm, qty}));
     try{
       const no = await DB.addOrder(items);
       state.cart = []; state.done = no; renderOrder();
@@ -450,9 +510,11 @@ const act = {
     }
   },
   doneClose(){ if(state.done){ state.done = null; if(view === 'order') renderOrder(); } },
-  sound(){ state.sound = !state.sound; if(state.sound) beep(); renderMaker(); },
+  sound(){ state.sound = !state.sound; if(state.sound) siren(); renderMaker(); },
   full(){ (document.documentElement.requestFullscreen || (() => {})).call(document.documentElement); },
   async fin(d){ try{ await DB.done(d.id); }catch{ toast('완료 처리에 실패했어요.'); } },
+  phPick(d){ photoTarget = d.id; $('#pf').click(); },
+  phDel(d){ readDraft(); delete photoMap[d.id]; const m = draft.find(x => x.id === d.id); if(m) m.emoji = ''; renderAdmin(); },
   mAdd(){ readDraft(); draft.push({id:'m' + Date.now(), name:'', emoji:'🥤', cat:state.cat || '커피', temp:'both'}); renderAdmin(); const n = document.querySelectorAll('.mrow .nm'); n[n.length - 1].focus(); },
   mDel(d){ readDraft(); draft = draft.filter(m => m.id !== d.id); renderAdmin(); },
   async mSave(){
@@ -463,7 +525,7 @@ const act = {
   },
   async mReset(){
     if(!confirm('메뉴를 기본값으로 되돌릴까요?')) return;
-    draft = clone(DEFAULT_MENU); await DB.saveMenu(draft); menu = clone(draft); renderAdmin(); toast('되돌렸어요');
+    draft = clone(DEFAULT_MENU); syncPhotos(); await DB.saveMenu(draft); menu = clone(draft); renderAdmin(); toast('되돌렸어요');
   },
   async ordClear(){
     if(!confirm('대기 중인 주문을 포함해 모든 주문을 지우고, 주문번호를 1번부터 다시 시작할까요?')) return;
@@ -486,7 +548,7 @@ function route(){
   if(view !== 'admin') draft = null;
   if(view === 'order') renderOrder();
   else if(view === 'maker') renderMaker();
-  else if(view === 'admin'){ draft = clone(menu); renderAdmin(); }
+  else if(view === 'admin'){ draft = clone(menu); syncPhotos(); renderAdmin(); }
   else renderHome();
 }
 addEventListener('hashchange', route);
