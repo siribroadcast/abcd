@@ -39,9 +39,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card .e{font-size:64px;line-height:1}
 .card.hasp{padding:10px 10px 16px;justify-content:flex-start}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;text-align:center}
 .tag.mm{background:#EDF2FF;color:#1F5EFF}.tag.milk{background:#FFF3D1;color:#8A5A00}
-.card .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.card .pbox{display:block;position:relative;width:100%;padding-top:75%;flex:none;border-radius:16px;overflow:hidden;background:#F3F5F8}
+.card .pbox .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card>*{flex-shrink:0;max-width:100%}
 .mini{width:1.5em;height:1.5em;object-fit:cover;border-radius:6px;vertical-align:middle}
 .card .n{font-size:21px;font-weight:700;text-align:center;letter-spacing:-.01em}
 .card:active{transform:scale(.96);background:#F7F9FF}
@@ -126,7 +128,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .nb .card .n{font-size:clamp(28px,2.5vw,42px)}
 .nb .card .tag{font-size:clamp(14px,1.3vw,19px);padding:4px 12px}
 .nb .card.hasp{padding:14px 14px 22px}
-.nb .card .pic{border-radius:20px}
+.nb .card .pbox{border-radius:20px}
 .card.bd:active{transform:none;background:var(--card)}
 .bctl{display:flex;flex-direction:column;gap:4px;opacity:.25;transition:opacity .2s}
 .bctl:hover,.bctl:focus-within{opacity:1}
@@ -350,7 +352,7 @@ function renderOrder(){
       <button class="home-btn" data-a="go" data-p="home">⌂ 처음으로</button>
     </nav>
     <main class="grid">
-      ${items.map(m => `<button class="card ${isImg(m.emoji) ? 'hasp' : ''}" data-a="pick" data-id="${esc(m.id)}">${isImg(m.emoji) ? `<img class="pic" src="${esc(m.emoji)}" alt="">` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${hasMilk(m) ? '<span class="tags"><span class="tag milk">🥛 우유 포함</span></span>' : ''}</button>`).join('')}
+      ${items.map(m => `<button class="card ${isImg(m.emoji) ? 'hasp' : ''}" data-a="pick" data-id="${esc(m.id)}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${hasMilk(m) ? '<span class="tags"><span class="tag milk">🥛 우유 포함</span></span>' : ''}</button>`).join('')}
     </main>
     <aside class="cart">
       <h2>주문 내역 <button data-a="clear">전체 삭제</button></h2>
@@ -397,7 +399,7 @@ function renderBoard(){
     </nav>
     <main class="grid">
       ${menu.some(askMM) ? `<div class="notice">🍡 <span>마시멜로 선택 가능한 음료는 주문할 때</span> <span class="badge yes">마시멜로 있음</span> / <span class="badge no">마시멜로 없음</span> <span>을 고를 수 있어요.</span></div>` : ''}
-      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : ''}">${isImg(m.emoji) ? `<img class="pic" src="${esc(m.emoji)}" alt="">` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🍡 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
+      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : ''}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🍡 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
     </main>
   </div>`;
   /* 분류를 10초마다 자동으로 넘겨요 (손님이 누르면 그 분류에서 다시 시작) */
