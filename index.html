@@ -35,15 +35,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .cats .sp{flex:1}
 .cats .home-btn{font-size:13px;color:var(--sub);padding:10px}
 .grid{padding:20px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;align-content:start}
-.card{background:var(--card);border-radius:22px;padding:22px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:190px;justify-content:center;box-shadow:0 1px 0 var(--line)}
+.card{background:var(--card);border-radius:22px;padding:22px 12px 20px;display:block;text-align:center;box-shadow:0 1px 0 var(--line);cursor:pointer;border:0;color:inherit;font:inherit}
+.card.noimg{display:grid;align-content:center;justify-items:center;gap:10px;min-height:190px}
 .card .e{font-size:64px;line-height:1}
-.card.hasp{padding:10px 10px 16px;justify-content:flex-start}
+.card.hasp{padding:10px 10px 16px}
+.card.hasp .n{display:block;margin-top:12px}
+.card.hasp .tags{margin-top:10px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;text-align:center}
 .tag.mm{background:#EDF2FF;color:#1F5EFF}.tag.milk{background:#FFF3D1;color:#8A5A00}
 .card .pbox{display:block;position:relative;width:100%;padding-top:75%;flex:none;border-radius:16px;overflow:hidden;background:#F3F5F8}
 .card .pbox .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.card>*{flex-shrink:0;max-width:100%}
+.card>*{max-width:100%}
 .mini{width:1.5em;height:1.5em;object-fit:cover;border-radius:6px;vertical-align:middle}
 .card .n{font-size:21px;font-weight:700;text-align:center;letter-spacing:-.01em}
 .card:active{transform:scale(.96);background:#F7F9FF}
@@ -123,7 +126,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* 손님용 메뉴판 */
 .kiosk.nb{grid-template-columns:170px 1fr}
 .nb .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding:24px}
-.nb .card{min-height:clamp(270px,32vh,400px);border-radius:28px;gap:14px}
+.nb .card{border-radius:28px}
+.nb .card.noimg{min-height:clamp(270px,32vh,400px);gap:14px}
+.nb .card.hasp .n{margin-top:16px}
+.nb .card.hasp .tags{margin-top:12px}
 .nb .card .e{font-size:clamp(100px,9vw,150px)}
 .nb .card .n{font-size:clamp(28px,2.5vw,42px)}
 .nb .card .tag{font-size:clamp(14px,1.3vw,19px);padding:4px 12px}
@@ -134,7 +140,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .bctl:hover,.bctl:focus-within{opacity:1}
 .bctl button{padding:8px;font-size:13px;color:var(--sub)}
 .notice{grid-column:1/-1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(15px,1.5vw,20px);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media (max-width:900px){.kiosk.nb{grid-template-columns:100px 1fr;grid-template-rows:1fr}.nb .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:14px}.nb .card{min-height:210px}.nb .card .e{font-size:76px}.nb .card .n{font-size:22px}}
+@media (max-width:900px){.kiosk.nb{grid-template-columns:100px 1fr;grid-template-rows:1fr}.nb .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:14px}.nb .card.noimg{min-height:210px}.nb .card .e{font-size:76px}.nb .card .n{font-size:22px}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.show{opacity:1}
 
@@ -352,7 +358,7 @@ function renderOrder(){
       <button class="home-btn" data-a="go" data-p="home">⌂ 처음으로</button>
     </nav>
     <main class="grid">
-      ${items.map(m => `<button class="card ${isImg(m.emoji) ? 'hasp' : ''}" data-a="pick" data-id="${esc(m.id)}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${hasMilk(m) ? '<span class="tags"><span class="tag milk">🥛 우유 포함</span></span>' : ''}</button>`).join('')}
+      ${items.map(m => `<div role="button" tabindex="0" class="card ${isImg(m.emoji) ? 'hasp' : 'noimg'}" data-a="pick" data-id="${esc(m.id)}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${hasMilk(m) ? '<span class="tags"><span class="tag milk">🥛 우유 포함</span></span>' : ''}</div>`).join('')}
     </main>
     <aside class="cart">
       <h2>주문 내역 <button data-a="clear">전체 삭제</button></h2>
@@ -399,7 +405,7 @@ function renderBoard(){
     </nav>
     <main class="grid">
       ${menu.some(askMM) ? `<div class="notice">🍡 <span>마시멜로 선택 가능한 음료는 주문할 때</span> <span class="badge yes">마시멜로 있음</span> / <span class="badge no">마시멜로 없음</span> <span>을 고를 수 있어요.</span></div>` : ''}
-      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : ''}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🍡 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
+      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : 'noimg'}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🍡 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
     </main>
   </div>`;
   /* 분류를 10초마다 자동으로 넘겨요 (손님이 누르면 그 분류에서 다시 시작) */
