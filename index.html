@@ -404,8 +404,8 @@ function renderBoard(){
       <div class="bctl"><button data-a="full">전체화면</button><button data-a="go" data-p="home">⌂ 처음으로</button></div>
     </nav>
     <main class="grid">
-      ${menu.some(askMM) ? `<div class="notice">🍡 <span>마시멜로 선택 가능한 음료는 주문할 때</span> <span class="badge yes">마시멜로 있음</span> / <span class="badge no">마시멜로 없음</span> <span>을 고를 수 있어요.</span></div>` : ''}
-      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : 'noimg'}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🍡 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
+      ${menu.some(askMM) ? `<div class="notice">🤍 <span>마시멜로 선택 가능한 음료는 주문할 때</span> <span class="badge yes">마시멜로 있음</span> / <span class="badge no">마시멜로 없음</span> <span>을 고를 수 있어요.</span></div>` : ''}
+      ${items.map(m => `<div class="card bd ${isImg(m.emoji) ? 'hasp' : 'noimg'}">${isImg(m.emoji) ? `<span class="pbox"><img class="pic" src="${esc(m.emoji)}" alt=""></span>` : `<span class="e">${esc(m.emoji || '🥤')}</span>`}<span class="n">${esc(m.name)}</span>${(askMM(m) || hasMilk(m)) ? `<span class="tags">${askMM(m) ? '<span class="tag mm">🤍 마시멜로 선택 가능</span>' : ''}${hasMilk(m) ? '<span class="tag milk">🥛 우유 포함</span>' : ''}</span>` : ''}</div>`).join('')}
     </main>
   </div>`;
   /* 분류를 10초마다 자동으로 넘겨요 (손님이 누르면 그 분류에서 다시 시작) */
