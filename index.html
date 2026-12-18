@@ -370,7 +370,7 @@ function renderOrder(){
       </ul>
       <div class="foot">
         <div class="sum"><span>총 수량</span><span>${n}잔</span></div>
-        <button class="go" data-a="order" ${n ? '' : 'disabled'}>주문하기</button>
+        <button class="go" data-a="order" ${n && !state.sending ? '' : 'disabled'}>${state.sending ? '주문 중…' : '주문하기'}</button>
       </div>
     </aside>
   </div>
@@ -560,13 +560,16 @@ const act = {
   },
   clear(){ state.cart = []; renderOrder(); },
   async order(){
-    if(!state.cart.length) return;
+    if(state.sending || !state.cart.length) return;   // 더블클릭으로 두 번 보내지 않게 잠금
+    state.sending = true; renderOrder();
     const items = state.cart.map(({name, emoji, mm, milk, qty}) => ({name, emoji, mm, milk:!!milk, qty}));
     try{
       const no = await DB.addOrder(items);
+      state.sending = false;
       state.cart = []; state.done = no; renderOrder();
       clearTimeout(act.t); act.t = setTimeout(() => act.doneClose(), 7000);
     }catch(e){
+      state.sending = false; renderOrder();
       console.error(e);
       const msg = (e && (e.message || e.details || e.code)) || String(e);
       toast('주문 실패: ' + String(msg).slice(0, 90));
