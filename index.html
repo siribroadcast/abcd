@@ -567,7 +567,7 @@ const act = {
       const no = await DB.addOrder(items);
       state.sending = false;
       state.cart = []; state.done = no; renderOrder();
-      clearTimeout(act.t); act.t = setTimeout(() => act.doneClose(), 3000);
+      clearTimeout(act.t); act.t = setTimeout(() => act.doneClose(), 2000);
     }catch(e){
       state.sending = false; renderOrder();
       console.error(e);
